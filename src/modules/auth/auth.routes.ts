@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import rateLimit from 'express-rate-limit';
+import {rateLimit} from 'express-rate-limit';
 import { validateBody } from '../../common/validation/validate-body';
 import { login, register } from './auth.controller';
 import { credentialsSchema } from './auth.schemas';

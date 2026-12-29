@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import {rateLimit} from 'express-rate-limit';
 import { env } from './config/env';
 import { prisma } from './db/prisma';
 import { errorHandler } from './common/middleware/error-handler';
