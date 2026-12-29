@@ -8,6 +8,7 @@ import { errorHandler } from './common/middleware/error-handler';
 import { notFoundHandler } from './common/middleware/not-found-handler';
 import { authRouter } from './modules/auth/auth.routes';
 import { requestRouter } from './modules/requests/request.routes';
+import { quoteRouter } from './modules/quotes/quote.routes';
 
 export const app = express();
 
@@ -37,7 +38,7 @@ app.get('/health', async (_req, res, next) => {
 
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/requests', requestRouter);
-
+app.use('/api/v1/requests', quoteRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
