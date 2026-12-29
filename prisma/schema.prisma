@@ -37,8 +37,8 @@ model QuoteRequest {
   createdBy   User          @relation("RequestOwner", fields: [createdById], references: [id], onDelete: Restrict)
   quotes      Quote[]
 
-  @@index([category])
-  @@index([createdAt])
+    @@index([createdAt(sort: Desc), id(sort: Desc)], map: "quote_request_created_id_idx")
+    @@index([category, createdAt(sort: Desc), id(sort: Desc)], map: "quote_request_category_created_id_idx")
 }
 
 model Quote {
@@ -52,5 +52,6 @@ model Quote {
   request    QuoteRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
   provider   User         @relation("QuoteProvider", fields: [providerId], references: [id], onDelete: Restrict)
 
+  @@index([providerId], map: "quote_provider_idx")
   @@unique([requestId, providerId])
 }
