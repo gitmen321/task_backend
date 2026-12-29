@@ -8,7 +8,7 @@ export const authRouter = Router();
 
 authRouter.use(
   rateLimit({
-    windowMs: 15 * 60 * 1000,
+    windowMs: 3 * 60 * 1000,
     limit: 10,
     standardHeaders: true,
     legacyHeaders: false,
