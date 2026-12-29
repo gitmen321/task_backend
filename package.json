@@ -15,7 +15,8 @@
     "format": "prettier --write \"src/**/*.ts\"",
     "test": "dotenv run -f .env.test -- vitest run",
     "test:watch": "dotenv run -f .env.test -- vitest",
-    "test:db:migrate": "dotenv run -f .env.test -- prisma migrate deploy"
+    "test:db:migrate": "dotenv run -f .env.test -- prisma migrate deploy",
+    "db:seed": "tsx src/db/seed.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
